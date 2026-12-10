@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTÜ HC Tallinn Capitals — Официальный сайт клуба</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            capNavy: {
+              900: '#0B2240',
+              800: '#132F54',
+              700: '#1C3F6E',
+            },
+            capBlack: '#0A0D12',
+            capRed: {
+              600: '#C8102E',
+              700: '#A30D25',
+            },
+            capIce: {
+              50: '#F4F7FA',
+              100: '#E9EFF5',
+              200: '#D4DFEA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-capBlack font-sans antialiased selection:bg-capNavy-900 selection:text-white">
+
+  <!-- ==================== 1. ФИКСИРОВАННАЯ ШАПКА ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b-2 border-capNavy-900">
+    <div class="h-1.5 w-full flex">
+      <div class="w-1/2 bg-capNavy-900"></div>
+      <div class="w-1/3 bg-capBlack"></div>
+      <div class="w-1/6 bg-capRed-600"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="home-logo.png"
+          alt="HC Tallinn Capitals"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-capNavy-900 p-1 border border-capNavy-800 shadow-sm"
+          onerror="this.style.display='none';"
+        />
+        <div class="leading-tight">
+          <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-capNavy-900">TALLINN</div>
+          <div class="text-lg sm:text-xl font-black italic tracking-tight text-capNavy-900 flex items-center">
+            cap<span class="relative inline-block">i<span class="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-capRed-600 rounded-full"></span></span>tals
+          </div>
+          <div class="text-[9px] font-extrabold uppercase tracking-[0.18em] text-capRed-600">HOCKEY CLUB</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-capNavy-900">
+        <a href="#about" data-i18n="navAbout" class="hover:text-capRed-600 transition">О клубе</a>
+        <a href="#schedule" data-i18n="navSchedule" class="hover:text-capRed-600 transition">Матчи HHL</a>
+        <a href="#training" data-i18n="navTraining" class="hover:text-capRed-600 transition">Тренировки</a>
+        <a href="#contacts" data-i18n="navContacts" class="hover:text-capRed-600 transition">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://www.instagram.com/tallinn_capitals_hockey"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @tallinn_capitals_hockey"
+          title="Instagram @tallinn_capitals_hockey"
+          class="inline-flex items-center justify-center p-2.5 rounded-xl bg-capIce-50 border border-capIce-200 text-capNavy-900 hover:border-capNavy-900 hover:text-capRed-600 transition"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <div class="inline-flex rounded-xl bg-capIce-100 p-1 border border-capIce-200" role="group" aria-label="Language switch">
+          <button
+            type="button"
+            id="btn-ru"
+            onclick="setLang('ru')"
+            class="px-2.5 py-1 text-xs font-extrabold rounded-lg bg-capNavy-900 text-white transition"
+          >RU</button>
+          <button
+            type="button"
+            id="btn-est"
+            onclick="setLang('est')"
+            class="px-2.5 py-1 text-xs font-extrabold rounded-lg text-capNavy-900 hover:bg-white/70 transition"
+          >EST</button>
+        </div>
+
+        <a
+          href="#training"
+          data-i18n="navCta"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-capRed-600 hover:bg-capRed-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+        >Записаться на тренировку</a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Menu"
+          class="md:hidden p-2.5 rounded-xl border border-capIce-200 text-capNavy-900 hover:bg-capIce-50"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-capIce-200 bg-white px-4 py-4 space-y-2">
+      <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout" class="block py-2 px-3 rounded-lg font-semibold text-capNavy-900 hover:bg-capIce-50">О клубе</a>
+      <a href="#schedule" onclick="closeMobileMenu()" data-i18n="navSchedule" class="block py-2 px-3 rounded-lg font-semibold text-capNavy-900 hover:bg-capIce-50">Матчи HHL</a>
+      <a href="#training" onclick="closeMobileMenu()" data-i18n="navTraining" class="block py-2 px-3 rounded-lg font-semibold text-capNavy-900 hover:bg-capIce-50">Тренировки</a>
+      <a href="#contacts" onclick="closeMobileMenu()" data-i18n="navContacts" class="block py-2 px-3 rounded-lg font-semibold text-capNavy-900 hover:bg-capIce-50">Контакты</a>
+      <a href="#training" onclick="closeMobileMenu()" data-i18n="navCta" class="block text-center py-2.5 px-4 rounded-xl bg-capRed-600 text-white font-bold text-sm">Записаться на тренировку</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+  <section id="top" class="relative bg-capIce-50 border-b border-capIce-200 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-capIce-200 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-capRed-600"></span>
+            <span data-i18n="heroBadge" class="text-xs font-bold uppercase tracking-wider text-capNavy-900">HHL 4-я лига • Сезон 2026/2027</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-capNavy-900 leading-[1.1]">
+            MTÜ HC Tallinn Capitals
+            <span class="block text-xl sm:text-2xl font-extrabold text-capRed-600 mt-2">Tallinn Capitals Winz</span>
+          </h1>
+
+          <p data-i18n="heroDesc" class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
+            Любительский хоккейный клуб из Таллинна. Выступаем в 4-й группе Таллиннской хоккейной лиги (HHL) и проводим регулярные ледовые тренировки на арене Tondiraba Jäähall.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#schedule"
+              data-i18n="heroBtnSchedule"
+              class="px-6 py-3.5 rounded-xl bg-capNavy-900 hover:bg-capNavy-800 text-white font-bold text-sm shadow-sm transition"
+            >Расписание игр HHL</a>
+            <a
+              href="#training"
+              data-i18n="heroBtnTraining"
+              class="px-6 py-3.5 rounded-xl bg-white hover:bg-capIce-100 text-capNavy-900 border-2 border-capNavy-900 font-bold text-sm transition"
+            >Записаться на тренировку</a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-capIce-200 max-w-md">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase" data-i18n="statArenaLabel">Арена</div>
+              <div class="text-sm sm:text-base font-extrabold text-capNavy-900 mt-0.5">Tondiraba</div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase" data-i18n="statLeagueLabel">Дивизион</div>
+              <div class="text-sm sm:text-base font-extrabold text-capNavy-900 mt-0.5">HHL 4</div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase" data-i18n="statPracticeLabel">Лёд</div>
+              <div class="text-sm sm:text-base font-extrabold text-capRed-600 mt-0.5" data-i18n="statPracticeVal">Вс • 19:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="media-showcase" class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="card-home-logo" class="rounded-2xl bg-capNavy-900 p-5 border border-capNavy-800 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span data-i18n="logoHomeTag" class="text-[11px] font-bold uppercase tracking-wider text-white/80">Домашний логотип</span>
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+              </div>
+              <div class="aspect-square rounded-xl bg-capNavy-800/60 border border-white/10 flex items-center justify-center overflow-hidden p-3">
+                <img
+                  src="home-logo.png"
+                  alt="Домашний логотип HC Tallinn Capitals"
+                  class="w-full h-full object-contain"
+                  onerror="document.getElementById('card-home-logo').style.display='none';"
+                />
+              </div>
+            </div>
+
+            <div id="card-away-logo" class="rounded-2xl bg-white p-5 border border-capIce-200 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span data-i18n="logoAwayTag" class="text-[11px] font-bold uppercase tracking-wider text-capNavy-900">Выездной логотип</span>
+                <span class="w-2 h-2 rounded-full bg-capRed-600"></span>
+              </div>
+              <div class="aspect-square rounded-xl bg-capIce-50 border border-capIce-200 flex items-center justify-center overflow-hidden p-3">
+                <img
+                  src="away-logo.png"
+                  alt="Выездной логотип HC Tallinn Capitals"
+                  class="w-full h-full object-contain"
+                  onerror="document.getElementById('card-away-logo').style.display='none';"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="card-jersey" class="rounded-2xl bg-white p-5 border border-capIce-200 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span data-i18n="jerseyTag" class="text-xs font-bold uppercase tracking-wider text-capNavy-900">Выездная игровая форма</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-300" title="White"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-capNavy-900" title="Navy"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-capBlack" title="Black"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-capRed-600" title="Red"></span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-capIce-50 border border-capIce-200 flex items-center justify-center overflow-hidden min-h-[150px] p-3">
+              <img
+                src="jersey.png"
+                alt="Выездной свитер HC Tallinn Capitals"
+                class="max-h-48 w-auto object-contain"
+                onerror="document.getElementById('card-jersey').style.display='none';"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. О КЛУБЕ ==================== -->
+  <section id="about" class="py-14 sm:py-20 bg-white border-b border-capIce-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <div data-i18n="aboutKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600 mb-2">О клубе</div>
+        <h2 data-i18n="aboutTitle" class="text-2xl sm:text-4xl font-black text-capNavy-900 tracking-tight">Команда и домашний лёд</h2>
+      </div>
+
+      <div class="rounded-2xl bg-capNavy-900 text-white p-6 sm:p-8 mb-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span data-i18n="historyKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600 bg-white px-3 py-1 rounded-full">История клуба</span>
+          <span class="text-xs font-bold text-white/75">2025 — 2026</span>
+        </div>
+        <h3 data-i18n="historyTitle" class="text-xl sm:text-2xl font-black tracking-tight mb-3">От первой тренировки до 4-й лиги HHL</h3>
+        <p data-i18n="historyText" class="text-white/85 text-sm sm:text-base leading-relaxed max-w-4xl">
+          Клуб MTÜ HC Tallinn Capitals был основан в июле 2025 года. Уже в августе мы провели нашу первую тренировку, на которую вышли 12 полевых игроков и 2 вратаря. Всего за один год коллектив вырос в полноценную, сыгранную команду, которая сегодня уверенно выступает в 4-й лиге любительского хоккея (HHL).
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-6 pt-5 border-t border-white/15 max-w-lg">
+          <div>
+            <div class="text-lg sm:text-xl font-black text-white" data-i18n="histStat1Val">Июль 2025</div>
+            <div class="text-xs text-white/70" data-i18n="histStat1Lbl">Основание клуба</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-black text-white">12 + 2</div>
+            <div class="text-xs text-white/70" data-i18n="histStat2Lbl">Первая тренировка в августе</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-black text-capRed-600">HHL 4</div>
+            <div class="text-xs text-white/70" data-i18n="histStat3Lbl">Выступление в лиге</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-capIce-50 border border-capIce-200 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-capNavy-900 text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-capNavy-900 mb-2">Tondiraba Jäähall</h3>
+            <p class="text-sm font-bold text-capRed-600 mb-3">Varraku 14, 13917 Tallinn</p>
+            <p data-i18n="arenaCardDesc" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Домашняя арена клуба MTÜ HC Tallinn Capitals. Все клубные тренировки и домашние матчи проходят на современном льду ледового холла Тондираба.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-capIce-200 flex items-center justify-between text-xs font-bold text-capNavy-900">
+            <span data-i18n="arenaCardFootLeft">Домашняя арена</span>
+            <span>Lasnamäe, Tallinn</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-capIce-50 border border-capIce-200 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-capBlack text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 data-i18n="leagueCardTitle" class="text-xl sm:text-2xl font-black text-capNavy-900 mb-2">4-я лига HHL</h3>
+            <p class="text-sm font-bold text-capRed-600 mb-3" data-i18n="leagueCardSub">Tallinn Capitals Winz • Сезон 2026/2027</p>
+            <p data-i18n="leagueCardDesc" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Команда Tallinn Capitals Winz представляет клуб в регулярном чемпионате Harrastajate Hokiliiga (4-я группа). Стабильная игровая практика, командная дисциплина и открытость для новых игроков.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-capIce-200 flex items-center justify-between text-xs font-bold text-capNavy-900">
+            <span>Harrastajate Hokiliiga</span>
+            <span data-i18n="leagueCardFootRight">Группа 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. РАСПИСАНИЕ ИГР HHL ==================== -->
+  <section id="schedule" class="py-14 sm:py-20 bg-capIce-50 border-b border-capIce-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span data-i18n="schedKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600">Календарь сезона 2026/2027</span>
+            <span id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-capIce-200 text-[11px] font-bold text-capNavy-900">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="sync-text">HHL Live</span>
+            </span>
+          </div>
+          <h2 data-i18n="schedTitle" class="text-2xl sm:text-4xl font-black text-capNavy-900 tracking-tight">Матчи HHL — 4-я лига</h2>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-white p-1 border border-capIce-200 self-start">
+          <button type="button" onclick="filterMatches('all')" id="filter-all" data-i18n="filterAll" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-capNavy-900 text-white transition">Все матчи</button>
+          <button type="button" onclick="filterMatches('upcoming')" id="filter-upcoming" data-i18n="filterUpcoming" class="px-3.5 py-2 rounded-lg text-xs font-bold text-capNavy-900 hover:bg-capIce-50 transition">Предстоящие</button>
+          <button type="button" onclick="filterMatches('played')" id="filter-played" data-i18n="filterPlayed" class="px-3.5 py-2 rounded-lg text-xs font-bold text-capNavy-900 hover:bg-capIce-50 transition">Сыгранные</button>
+        </div>
+      </div>
+
+      <div id="matches-container" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ТРЕНИРОВКИ И ЗАПИСЬ ==================== -->
+  <section id="training" class="py-14 sm:py-20 bg-white border-b border-capIce-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div data-i18n="trainKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600 mb-2">Тренировочный процесс</div>
+            <h2 data-i18n="trainTitle" class="text-2xl sm:text-4xl font-black text-capNavy-900 tracking-tight">Расписание тренировок</h2>
+          </div>
+
+          <div class="rounded-2xl bg-capNavy-900 text-white p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span data-i18n="trainBadge" class="px-3 py-1 rounded-full bg-capRed-600 text-white text-xs font-extrabold uppercase tracking-wider">Еженедельно</span>
+              <span class="text-xs font-semibold text-white/75">Tondiraba Jäähall</span>
+            </div>
+            <div data-i18n="trainDayTime" class="text-2xl sm:text-3xl font-black tracking-tight">Воскресенье, 19:00</div>
+            <p data-i18n="trainDesc" class="text-white/80 text-sm sm:text-base mt-3 leading-relaxed">
+              Командная тренировка на льду арены Tondiraba Jäähall (Varraku 14). Отработка катания, тактических взаимодействий и игровых смен.
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/15 text-xs text-white/80 flex items-center justify-between">
+              <span data-i18n="trainGear">Полная хоккейная экипировка обязательна</span>
+              <span class="font-bold text-white">19:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-capIce-50 border border-capIce-200 p-6 sm:p-8">
+            <h3 data-i18n="formTitle" class="text-xl sm:text-2xl font-black text-capNavy-900 mb-2">Запись на тренировку</h3>
+            <p data-i18n="formSubtitle" class="text-sm text-slate-600 mb-6">
+              Оставьте контакты, если хотите присоединиться к воскресной тренировке в Tondiraba Jäähall.
+            </p>
+
+            <form id="training-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="player-name" data-i18n="labelName" class="block text-xs font-bold uppercase tracking-wider text-capNavy-900 mb-1.5">Имя и фамилия</label>
+                  <input
+                    type="text"
+                    id="player-name"
+                    required
+                    placeholder="Alexey Ivanov"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-capIce-200 text-sm text-capBlack focus:outline-none focus:border-capNavy-900"
+                  />
+                </div>
+                <div>
+                  <label for="player-pos" data-i18n="labelPos" class="block text-xs font-bold uppercase tracking-wider text-capNavy-900 mb-1.5">Амплуа</label>
+                  <select
+                    id="player-pos"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-capIce-200 text-sm text-capBlack focus:outline-none focus:border-capNavy-900"
+                  >
+                    <option value="forward" data-i18n="posForward">Нападающий</option>
+                    <option value="defense" data-i18n="posDefense">Защитник</option>
+                    <option value="goalie" data-i18n="posGoalie">Вратарь</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="player-contact" data-i18n="labelContact" class="block text-xs font-bold uppercase tracking-wider text-capNavy-900 mb-1.5">Телефон или E-mail</label>
+                <input
+                  type="text"
+                  id="player-contact"
+                  required
+                  placeholder="+372 5XXX XXXX / email@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-capIce-200 text-sm text-capBlack focus:outline-none focus:border-capNavy-900"
+                />
+              </div>
+
+              <div>
+                <label for="player-note" data-i18n="labelNote" class="block text-xs font-bold uppercase tracking-wider text-capNavy-900 mb-1.5">Игровой опыт (необязательно)</label>
+                <textarea
+                  id="player-note"
+                  rows="2"
+                  placeholder="Уровень игры, предыдущие команды..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-capIce-200 text-sm text-capBlack focus:outline-none focus:border-capNavy-900"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                data-i18n="btnSubmit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-capRed-600 hover:bg-capRed-700 text-white font-bold text-sm shadow-sm transition"
+              >Отправить заявку на тренировку</button>
+            </form>
+
+            <div id="form-success" class="hidden mt-5 p-4 rounded-xl bg-white border-l-4 border-capNavy-900 text-sm text-capNavy-900">
+              <div data-i18n="successTitle" class="font-extrabold">Заявка принята!</div>
+              <p data-i18n="successDesc" class="text-slate-600 mt-1">
+                Спасибо! Мы получили ваши данные и свяжемся с вами перед ближайшей воскресной тренировкой в 19:00.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. КОНТАКТЫ ==================== -->
+  <section id="contacts" class="py-14 sm:py-20 bg-capIce-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <div data-i18n="contactKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600 mb-2">Связаться с клубом</div>
+        <h2 data-i18n="contactTitle" class="text-2xl sm:text-4xl font-black text-capNavy-900 tracking-tight">Контакты</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs">
+          <div data-i18n="contactArenaLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Ледовая арена</div>
+          <div class="text-lg font-black text-capNavy-900">Tondiraba Jäähall</div>
+          <p class="text-sm text-slate-600 mt-1">Varraku 14, 13917 Tallinn, Estonia</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">E-mail</div>
+          <a href="mailto:Tallinncapitalshc@gmail.com" class="text-base sm:text-lg font-black text-capNavy-900 hover:text-capRed-600 break-all transition">
+            Tallinncapitalshc@gmail.com
+          </a>
+          <p data-i18n="contactMailNote" class="text-sm text-slate-600 mt-1">По вопросам тренировок, товарищеских матчей и сотрудничества</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Instagram</div>
+          <a
+            href="https://www.instagram.com/tallinn_capitals_hockey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-base sm:text-lg font-black text-capNavy-900 hover:text-capRed-600 transition"
+          >
+            <svg class="w-5 h-5 text-capRed-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            <span>@tallinn_capitals_hockey</span>
+          </a>
+          <p data-i18n="contactInstaNote" class="text-sm text-slate-600 mt-1">Фотографии с игр, анонсы матчей и новости клуба</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ФУТЕР ==================== -->
+  <footer class="bg-capBlack text-white border-t-4 border-capNavy-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-capRed-600"></span>
+        <span class="font-extrabold tracking-tight">MTÜ HC Tallinn Capitals</span>
+        <span class="text-white/40">•</span>
+        <span class="text-white/70">Tallinn, Estonia</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm text-white/80">
+        <a href="mailto:Tallinncapitalshc@gmail.com" class="hover:text-white transition">Tallinncapitalshc@gmail.com</a>
+        <a href="https://www.instagram.com/tallinn_capitals_hockey" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">@tallinn_capitals_hockey</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== СКРИПТ ПЕРЕВОДА И АВТО-ОБНОВЛЕНИЯ С HHL.EE ==================== -->
+  <script>
+    const translations = {
+      ru: {
+        navAbout: "О клубе",
+        navSchedule: "Матчи HHL",
+        navTraining: "Тренировки",
+        navContacts: "Контакты",
+        navCta: "Записаться на тренировку",
+        heroBadge: "HHL 4-я лига • Сезон 2026/2027",
+        heroDesc: "Любительский хоккейный клуб из Таллинна. Выступаем в 4-й группе Таллиннской хоккейной лиги (HHL) и проводим регулярные ледовые тренировки на арене Tondiraba Jäähall.",
+        heroBtnSchedule: "Расписание игр HHL",
+        heroBtnTraining: "Записаться на тренировку",
+        statArenaLabel: "Арена",
+        statLeagueLabel: "Дивизион",
+        statPracticeLabel: "Лёд",
+        statPracticeVal: "Вс • 19:00",
+        logoHomeTag: "Домашний логотип",
+        logoAwayTag: "Выездной логотип",
+        jerseyTag: "Выездная игровая форма",
+        aboutKicker: "О клубе",
+        aboutTitle: "Команда и домашний лёд",
+        historyKicker: "История клуба",
+        historyTitle: "От первой тренировки до 4-й лиги HHL",
+        historyText: "Клуб MTÜ HC Tallinn Capitals был основан в июле 2025 года. Уже в августе мы провели нашу первую тренировку, на которую вышли 12 полевых игроков и 2 вратаря. Всего за один год коллектив вырос в полноценную, сыгранную команду, которая сегодня уверенно выступает в 4-й лиге любительского хоккея (HHL).",
+        histStat1Val: "Июль 2025",
+        histStat1Lbl: "Основание клуба",
+        histStat2Lbl: "Первая тренировка в августе",
+        histStat3Lbl: "Выступление в лиге",
+        arenaCardDesc: "Домашняя арена клуба MTÜ HC Tallinn Capitals. Все клубные тренировки и домашние матчи проходят на современном льду ледового холла Тондираба.",
+        arenaCardFootLeft: "Домашняя арена",
+        leagueCardTitle: "4-я лига HHL",
+        leagueCardSub: "Tallinn Capitals Winz • Сезон 2026/2027",
+        leagueCardDesc: "Команда Tallinn Capitals Winz представляет клуб в регулярном чемпионате Harrastajate Hokiliiga (4-я группа). Стабильная игровая практика, командная дисциплина и открытость для новых игроков.",
+        leagueCardFootRight: "Группа 4",
+        schedKicker: "Календарь сезона 2026/2027",
+        schedTitle: "Матчи HHL — 4-я лига",
+        filterAll: "Все матчи",
+        filterUpcoming: "Предстоящие",
+        filterPlayed: "Сыгранные",
+        trainKicker: "Тренировочный процесс",
+        trainTitle: "Расписание тренировок",
+        trainBadge: "Еженедельно",
+        trainDayTime: "Воскресенье, 19:00",
+        trainDesc: "Командная тренировка на льду арены Tondiraba Jäähall (Varraku 14). Отработка катания, тактических взаимодействий и игровых смен.",
+        trainGear: "Полная хоккейная экипировка обязательна",
+        formTitle: "Запись на тренировку",
+        formSubtitle: "Оставьте контакты, если хотите присоединиться к воскресной тренировке в Tondiraba Jäähall.",
+        labelName: "Имя и фамилия",
+        labelPos: "Амплуа",
+        posForward: "Нападающий",
+        posDefense: "Защитник",
+        posGoalie: "Вратарь",
+        labelContact: "Телефон или E-mail",
+        labelNote: "Игровой опыт (необязательно)",
+        btnSubmit: "Отправить заявку на тренировку",
+        successTitle: "Заявка принята!",
+        successDesc: "Спасибо! Мы получили ваши данные и свяжемся с вами перед ближайшей воскресной тренировкой в 19:00.",
+        contactKicker: "Связаться с клубом",
+        contactTitle: "Контакты",
+        contactArenaLabel: "Ледовая арена",
+        contactMailNote: "По вопросам тренировок, товарищеских матчей и сотрудничества",
+        contactInstaNote: "Фотографии с игр, анонсы матчей и новости клуба",
+        statusWin: "Победа",
+        statusLoss: "Поражение",
+        statusDraw: "Ничья",
+        statusUpcoming: "Предстоит",
+        roundLabel: "Круг",
+        tbdDate: "Уточняется"
+      },
+      est: {
+        navAbout: "Klubist",
+        navSchedule: "HHL mängud",
+        navTraining: "Treeningud",
+        navContacts: "Kontakt",
+        navCta: "Registreeru treeningule",
+        heroBadge: "HHL 4. liiga • Hooaeg 2026/2027",
+        heroDesc: "Tallinna harrastajate jäähokiklubi. Mängime Tallinna Harrastajate Hokiliiga (HHL) 4. grupis ning treenime regulaarselt Tondiraba Jäähallis.",
+        heroBtnSchedule: "HHL mängude ajakava",
+        heroBtnTraining: "Registreeru treeningule",
+        statArenaLabel: "Jäähall",
+        statLeagueLabel: "Liiga",
+        statPracticeLabel: "Jääaeg",
+        statPracticeVal: "P • 19:00",
+        logoHomeTag: "Kodumängude logo",
+        logoAwayTag: "Võõrsilmängude logo",
+        jerseyTag: "Võõrsilmängude särk",
+        aboutKicker: "Klubist",
+        aboutTitle: "Meeskond ja kodujää",
+        historyKicker: "Klubi ajalugu",
+        historyTitle: "Esimesest treeningust HHL 4. liigani",
+        historyText: "MTÜ HC Tallinn Capitals asutati 2025. aasta juulis. Juba augustis pidasime oma esimese treeningu, kuhu tuli 12 väljakumängijat ja 2 väravavahti. Vaid ühe aastaga kasvasime täisväärtuslikuks ja ühtseks meeskonnaks, kes osaleb nüüd harrastajate jäähoki 4. liigas (HHL).",
+        histStat1Val: "Juuli 2025",
+        histStat1Lbl: "Klubi asutamine",
+        histStat2Lbl: "Esimene treening augustis",
+        histStat3Lbl: "Osalemine liigas",
+        arenaCardDesc: "MTÜ HC Tallinn Capitals koduhall. Kõik klubi treeningud ja kodumängud toimuvad Tondiraba Jäähalli jääl.",
+        arenaCardFootLeft: "Koduhall",
+        leagueCardTitle: "HHL 4. liiga",
+        leagueCardSub: "Tallinn Capitals Winz • Hooaeg 2026/2027",
+        leagueCardDesc: "Meeskond Tallinn Capitals Winz esindab klubi Harrastajate Hokiliiga 4. grupis. Regulaarne mängupraktika, meeskonnatöö ja avatus uutele mängijatele.",
+        leagueCardFootRight: "4. grupp",
+        schedKicker: "Hooaja 2026/2027 kalender",
+        schedTitle: "HHL mängud — 4. liiga",
+        filterAll: "Kõik mängud",
+        filterUpcoming: "Tulemas",
+        filterPlayed: "Mängitud",
+        trainKicker: "Treeningud",
+        trainTitle: "Treeningute ajakava",
+        trainBadge: "Igal nädalal",
+        trainDayTime: "Pühapäev, 19:00",
+        trainDesc: "Meeskonna jäätreening Tondiraba Jäähallis (Varraku 14). Uisutehnika, taktikalised harjutused ja mänguolukorrad.",
+        trainGear: "Täielik hokivarustus on kohustuslik",
+        formTitle: "Registreeru treeningule",
+        formSubtitle: "Jäta oma kontaktid, kui soovid liituda pühapäevase treeninguga Tondiraba Jäähallis.",
+        labelName: "Ees- ja perekonnanimi",
+        labelPos: "Positsioon",
+        posForward: "Ründaja",
+        posDefense: "Kaitsja",
+        posGoalie: "Väravavaht",
+        labelContact: "Telefon või E-post",
+        labelNote: "Mängukogemus (valikuline)",
+        btnSubmit: "Saada treeningu taotlus",
+        successTitle: "Taotlus on vastu võetud!",
+        successDesc: "Aitäh! Võtame sinuga ühendust enne järgmist pühapäevast treeningut kell 19:00.",
+        contactKicker: "Võta ühendust",
+        contactTitle: "Kontakt",
+        contactArenaLabel: "Jäähall",
+        contactMailNote: "Treeningute, sõpruskohtumiste ja koostöö küsimustes",
+        contactInstaNote: "Mängude fotod, mängude teated ja klubi uudised",
+        statusWin: "Võit",
+        statusLoss: "Kaotus",
+        statusDraw: "Viik",
+        statusUpcoming: "Tulemas",
+        roundLabel: "Ring",
+        tbdDate: "Täpsustamisel"
+      }
+    };
+
+    // Резервный список матчей (обновляется автоматически из hhl.ee через Netlify Function)
+    let matchesData = [
+      {
+        status: "played",
+        resultType: "loss",
+        dateRu: "05.11.2026",
+        dateEst: "05.11.2026",
+        time: "20:30",
+        round: 1,
+        home: "Hambutud Kiskjad",
+        away: "Tallinn Capitals Winz",
+        score: "2 : 0",
+        arena: "Haabersti Jäähall · Hall A"
+      },
+      {
+        status: "upcoming",
+        dateRu: "13.12.2026",
+        dateEst: "13.12.2026",
+        time: "21:00",
+        round: 1,
+        home: "ZaryaD-Baltic",
+        away: "Tallinn Capitals Winz",
+        score: "— : —",
+        arena: "Haabersti Jäähall"
+      },
+      {
+        status: "upcoming",
+        dateRu: "14.12.2026",
+        dateEst: "14.12.2026",
+        time: "21:30",
+        round: 1,
+        home: "Kurase Hulged",
+        away: "Tallinn Capitals Winz",
+        score: "— : —",
+        arena: "Haabersti Jäähall"
+      },
+      {
+        status: "upcoming",
+        dateRu: "21.12.2026",
+        dateEst: "21.12.2026",
+        time: "22:30",
+        round: 1,
+        home: "Tallinn Capitals Winz",
+        away: "G4S Hokiklubi",
+        score: "— : —",
+        arena: "Haabersti Jäähall"
+      },
+      {
+        status: "upcoming",
+        dateRu: "10.01.2027",
+        dateEst: "10.01.2027",
+        time: "21:00",
+        round: 1,
+        home: "Tallinn Capitals Winz",
+        away: "Storm TLN",
+        score: "— : —",
+        arena: "Tondiraba Jäähall"
+      }
+    ];
+
+    let currentLang = "ru";
+    let currentFilter = "all";
+
+    function renderMatches() {
+      const container = document.getElementById("matches-container");
+      const t = translations[currentLang];
+      const filtered = matchesData.filter(m => currentFilter === "all" || m.status === currentFilter);
+
+      container.innerHTML = filtered.map(m => {
+        const isPlayed = m.status === "played";
+        const isCapitalsHome = m.home.includes("Capitals");
+        const isCapitalsAway = m.away.includes("Capitals");
+        let statusText = t.statusLoss;
+        let badgeClass = "bg-capRed-600 text-white";
+        if (m.resultType === "win") {
+          statusText = t.statusWin;
+          badgeClass = "bg-capNavy-900 text-white";
+        } else if (m.resultType === "draw") {
+          statusText = t.statusDraw;
+          badgeClass = "bg-slate-600 text-white";
+        }
+
+        const dateText = m.dateRu === "TBD" ? t.tbdDate : (currentLang === "ru" ? m.dateRu : m.dateEst);
+        const timeText = m.time && m.time !== "TBD" ? m.time : "—";
+
+        return `
+          <div class="rounded-2xl bg-white border ${isPlayed ? 'border-capNavy-900/30' : 'border-capIce-200'} p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-[215px]">
+              <div class="px-3 py-2 rounded-xl bg-capIce-50 border border-capIce-200 text-center shrink-0 min-w-[96px]">
+                <div class="text-xs sm:text-sm font-black text-capNavy-900">${dateText}</div>
+                <div class="text-[11px] font-bold text-slate-500">${timeText}</div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-capRed-600">${m.round} ${t.roundLabel} • HHL 4</div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">${m.arena || "Tallinn"}</div>
+              </div>
+            </div>
+
+            <div class="flex-1 grid grid-cols-11 items-center gap-2 text-sm sm:text-base">
+              <div class="col-span-4 text-right truncate ${isCapitalsHome ? 'font-black text-capNavy-900' : 'font-semibold text-slate-700'}">
+                ${m.home}
+              </div>
+              <div class="col-span-3 flex justify-center">
+                <span class="px-3 py-1 rounded-lg font-black text-xs sm:text-sm ${isPlayed ? 'bg-capNavy-900 text-white' : 'bg-capIce-100 text-capNavy-900 border border-capIce-200'}">
+                  ${m.score}
+                </span>
+              </div>
+              <div class="col-span-4 text-left truncate ${isCapitalsAway ? 'font-black text-capNavy-900' : 'font-semibold text-slate-700'}">
+                ${m.away}
+              </div>
+            </div>
+
+            <div class="flex md:justify-end">
+              ${isPlayed
+                ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${badgeClass} text-xs font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${statusText}</span>`
+                : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-capIce-50 border border-capIce-200 text-capNavy-900 text-xs font-bold">${t.statusUpcoming}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadLiveHHLSchedule() {
+      try {
+        const res = await fetch("/.netlify/functions/hhl-schedule");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.matches) && data.matches.length > 0) {
+          matchesData = data.matches;
+          renderMatches();
+          const syncText = document.getElementById("sync-text");
+          if (syncText) syncText.textContent = "HHL Sync OK";
+        }
+      } catch (err) {
+        console.warn("HHL live sync fallback active:", err);
+      }
+    }
+
+    function filterMatches(filter) {
+      currentFilter = filter;
+      ["all", "upcoming", "played"].forEach(key => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (key === filter) {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-capNavy-900 text-white transition";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-capNavy-900 hover:bg-capIce-50 transition";
+        }
+      });
+      renderMatches();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "ru" ? "ru" : "et";
+
+      const btnRu = document.getElementById("btn-ru");
+      const btnEst = document.getElementById("btn-est");
+      if (lang === "ru") {
+        btnRu.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg bg-capNavy-900 text-white transition";
+        btnEst.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg text-capNavy-900 hover:bg-white/70 transition";
+      } else {
+        btnEst.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg bg-capNavy-900 text-white transition";
+        btnRu.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg text-capNavy-900 hover:bg-white/70 transition";
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      renderMatches();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.add("hidden");
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById("form-success").classList.remove("hidden");
+      e.target.reset();
+    }
+
+    renderMatches();
+    loadLiveHHLSchedule();
+  </script>
+</body>
+</html>

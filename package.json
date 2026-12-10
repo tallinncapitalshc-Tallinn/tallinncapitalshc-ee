@@ -1,0 +1,8 @@
+{
+  "name": "tallinn-capitals-hhl-sync",
+  "version": "1.0.0",
+  "description": "Auto-sync schedule and scores from hhl.ee for Tallinn Capitals Winz",
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}
