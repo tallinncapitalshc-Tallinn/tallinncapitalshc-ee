@@ -784,7 +784,7 @@
       }
     };
 
-    // Единый источник актуального календаря сезона 2026/2027 (без дублей и ложных побед)
+    // Polnyj stabilnyj kalendar sezona 2026/2027 (sygrannye igry, naznachennye matchi i igry bez daty)
     const BASE_MATCHES = [
       {
         status: "played",
@@ -947,51 +947,47 @@
         map.set(matchKey(item), { ...item });
       });
 
-      liveList.forEach(item => {
-        const cleanScore = (item.score || "").replace(/\s+/g, "");
-        const looksLikeClockScore = /^\d{1,2}:\d{2}$/.test(cleanScore);
-        const isClockTime = /^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(cleanScore);
-       const isUpcomingMarker = item.status === "upcoming" || looksLikeClockScore || isClockTime || isFutureDate;
+      if (Array.isArray(liveList)) {
+        liveList.forEach(item => {
+          const cleanScore = (item.score || "").replace(/\s+/g, "");
+          const looksLikeClockScore = /^\d{1,2}:\d{2}$/.test(cleanScore);
+          const isClockTime = /^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(cleanScore);
+          const dateParts = (item.dateRu || "").match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+          const isFutureDate = dateParts
+            ? new Date(`${dateParts[3]}-${dateParts[2]}-${dateParts[1]}T23:59:59Z`).getTime() > Date.now()
+            : false;
+          const isUpcomingMarker = item.status === "upcoming" || looksLikeClockScore || isClockTime || isFutureDate;
 
-        const normalizedItem = {
-          ...item,
-          status: isUpcomingMarker ? "upcoming" : (item.status || "upcoming"),
-          score: isUpcomingMarker ? "— : —" : (item.score || "— : —")
-        };
+          const key = matchKey(item);
+          const existing = map.get(key);
+          if (!existing) {
+            return;
+          }
 
-const key = matchKey(normalizedItem);
-        const existing = map.get(key);
-        if (!existing) {
-          // Не добавляем фантомные дубли из общего HTML-блока hhl.ee
-          return;
-        }
-        }
+          const hasRealDate = item.dateRu && item.dateRu !== "TBD";
+          const hasRealTime = item.time && item.time !== "TBD";
+          const hasRealScore = !isUpcomingMarker && item.status === "played" && item.score && !item.score.includes("—");
 
-        const hasRealDate = normalizedItem.dateRu && normalizedItem.dateRu !== "TBD";
-        const hasRealTime = normalizedItem.time && normalizedItem.time !== "TBD";
-        const hasRealScore = normalizedItem.status === "played" && normalizedItem.score && !normalizedItem.score.includes("—");
+          const mergedHome = existing.home;
+          const mergedAway = existing.away;
+          const mergedScore = hasRealScore ? item.score : existing.score;
+          const mergedStatus = hasRealScore ? "played" : (hasRealDate ? (isFutureDate ? "upcoming" : item.status) : existing.status);
+          const mergedResultType = mergedStatus === "played"
+            ? (computeResultType(mergedHome, mergedAway, mergedScore) || existing.resultType)
+            : null;
 
-        const mergedHome = (normalizedItem.home && normalizedItem.home.length > 2) ? normalizedItem.home : existing.home;
-        const mergedAway = (normalizedItem.away && normalizedItem.away.length > 2) ? normalizedItem.away : existing.away;
-        const mergedScore = hasRealScore ? normalizedItem.score : existing.score;
-        const mergedStatus = hasRealScore ? "played" : (hasRealDate ? normalizedItem.status : existing.status);
-        const mergedResultType = mergedStatus === "played"
-          ? (computeResultType(mergedHome, mergedAway, mergedScore) || existing.resultType)
-          : null;
-
-        map.set(key, {
-          ...existing,
-          home: mergedHome,
-          away: mergedAway,
-          status: mergedStatus,
-          resultType: mergedResultType,
-          score: mergedScore,
-          dateRu: hasRealDate ? normalizedItem.dateRu : existing.dateRu,
-          dateEst: hasRealDate ? normalizedItem.dateEst : existing.dateEst,
-          time: hasRealTime ? normalizedItem.time : existing.time,
-          arena: (normalizedItem.arena && normalizedItem.arena !== "Tallinn") ? normalizedItem.arena : existing.arena
+          map.set(key, {
+            ...existing,
+            status: mergedStatus,
+            resultType: mergedResultType,
+            score: mergedScore,
+            dateRu: hasRealDate ? item.dateRu : existing.dateRu,
+            dateEst: hasRealDate ? item.dateEst : existing.dateEst,
+            time: hasRealTime ? item.time : existing.time,
+            arena: (item.arena && item.arena !== "Tallinn") ? item.arena : existing.arena
+          });
         });
-      });
+      }
 
       const list = Array.from(map.values());
       const parseDate = (d) => {
