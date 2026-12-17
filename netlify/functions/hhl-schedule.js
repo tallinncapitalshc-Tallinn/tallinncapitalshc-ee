@@ -69,8 +69,12 @@ exports.handler = async function () {
       const dateMatch = fullStr.match(/(\d{2}\.\d{2}\.\d{4})/);
       const clockMatch = fullStr.match(/(\d{2}:\d{2})/);
 
+      const scoreCell = cells.find(c => /^\d{1,2}\s*:\s*\d{1,2}$/.test(c) && !/^\d{1,2}:\d{2}$/.test(c));
       const allCellsText = cells.join(" · ");
-      const scoreMatch = allCellsText.match(/(?:^|\s)(\d{1,2})\s*:\s*(\d{1,2})(?:\s|$|·)/);
+      const spacedScoreMatch = allCellsText.match(/(?:^|\s)(\d{1,2})\s+:\s+(\d{1,2})(?:\s|$|·)/);
+      const rawScoreMatch = scoreCell
+        ? scoreCell.match(/^(\d{1,2})\s*:\s*(\d{1,2})$/)
+        : spacedScoreMatch;
 
       let homeTeam = "";
       let awayTeam = "";
@@ -111,12 +115,13 @@ exports.handler = async function () {
       const arenaCell = cells.find(c => c.includes("Jäähall") || c.includes("Hall ")) || "Tallinn";
 
       const isUpcomingMarker = /Tulemas/i.test(fullStr);
-      const isPlayed = Boolean(scoreMatch) && !isUpcomingMarker;
+      const isFinishedMarker = /Lõppenud/i.test(fullStr);
+      const isPlayed = Boolean(rawScoreMatch) && !isUpcomingMarker && (isFinishedMarker || Boolean(scoreCell) || Boolean(spacedScoreMatch));
 
       let resultType = null;
       if (isPlayed) {
-        const homeGoals = parseInt(scoreMatch[1], 10);
-        const awayGoals = parseInt(scoreMatch[2], 10);
+        const homeGoals = parseInt(rawScoreMatch[1], 10);
+        const awayGoals = parseInt(rawScoreMatch[2], 10);
         const capitalsAreHome = homeTeam.includes("Capitals");
 
         if (homeGoals === awayGoals) {
@@ -142,7 +147,7 @@ exports.handler = async function () {
         round: roundNum,
         home: homeTeam,
         away: awayTeam,
-        score: isPlayed ? `${scoreMatch[1]} : ${scoreMatch[2]}` : (clockMatch ? clockMatch[1] : "— : —"),
+        score: isPlayed ? `${rawScoreMatch[1]} : ${rawScoreMatch[2]}` : (clockMatch ? clockMatch[1] : "— : —"),
         arena: arenaCell.replace(/Vaata$/i, "").trim()
       });
     });
@@ -168,7 +173,8 @@ exports.handler = async function () {
 
       const clockMatch = text.match(/(\d{2}:\d{2})/);
       const scoreMatch = text.match(/(?:^|\s)(\d{1,2})\s+:\s+(\d{1,2})(?:\s|$)/);
-      const isFinished = /Lõppenud/i.test(text) || Boolean(scoreMatch);
+      const isUpcomingMarker = /Tulemas/i.test(text);
+      const isFinished = (/Lõppenud/i.test(text) || Boolean(scoreMatch)) && !isUpcomingMarker;
 
       const capitalsIndex = text.indexOf("Capitals");
       const oppIndex = text.indexOf(opp);
@@ -205,6 +211,9 @@ exports.handler = async function () {
       if (a.status !== b.status) {
         return a.status === "played" ? -1 : 1;
       }
+      if (a.status === "played" && b.status === "played") {
+        return parseDateValue(b.dateRu) - parseDateValue(a.dateRu);
+      }
       return parseDateValue(a.dateRu) - parseDateValue(b.dateRu);
     });
 
@@ -212,7 +221,7 @@ exports.handler = async function () {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=60"
+        "Cache-Control": "no-store, max-age=0"
       },
       body: JSON.stringify({
         updatedAt: new Date().toISOString(),
