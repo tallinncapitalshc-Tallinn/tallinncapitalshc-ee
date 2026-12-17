@@ -37,6 +37,7 @@ exports.handler = async function () {
       matches.push(item);
     }
 
+    // 1. Разбор таблиц (включая таблицы с датами/счетами и таблицу Kuupäevata mängud)
     $("table tr").each((_, row) => {
       const cells = $(row)
         .find("td")
@@ -129,6 +130,60 @@ exports.handler = async function () {
       });
     });
 
+    // 2. Запасной разбор карточек/блоков вне <table> (на случай, если HHL рендерит игры блоками/div)
+    $("div, li, article, tr").each((_, el) => {
+      const text = $(el).text().replace(/\s+/g, " ").trim();
+      if (!text.includes("Capitals") || text.length > 600) return;
+
+      const dateMatch = text.match(/(\d{2}\.\d{2}\.\d{4})/);
+      if (!dateMatch) return;
+
+      const clockMatch = text.match(/(\d{2}:\d{2})/);
+      const scoreMatch = text.match(/(?:^|\s)(\d{1,2})\s*:\s*(\d{1,2})(?:\s|$)/);
+
+      const opponents = [
+        "Hambutud Kiskjad",
+        "ZaryaD-Baltic",
+        "Kurase Hulged",
+        "G4S Hokiklubi",
+        "Storm TLN",
+        "SNSK 2"
+      ];
+      const opp = opponents.find(name => text.includes(name));
+      if (!opp) return;
+
+      const capitalsIndex = text.indexOf("Capitals");
+      const oppIndex = text.indexOf(opp);
+      const isCapitalsHome = capitalsIndex < oppIndex;
+
+      const homeTeam = isCapitalsHome ? "Tallinn Capitals Winz" : opp;
+      const awayTeam = isCapitalsHome ? opp : "Tallinn Capitals Winz";
+      const arenaMatch = text.match(/([A-Za-zÄÖÜÕäöüõ\s]+Jäähall(?:\s*·\s*Hall\s*[A-Za-z0-9]+)?)/);
+      const isPlayed = Boolean(scoreMatch);
+
+      let resultType = null;
+      if (isPlayed) {
+        const g1 = parseInt(scoreMatch[1], 10);
+        const g2 = parseInt(scoreMatch[2], 10);
+        if (g1 === g2) resultType = "draw";
+        else if ((isCapitalsHome && g1 > g2) || (!isCapitalsHome && g2 > g1)) resultType = "win";
+        else resultType = "loss";
+      }
+
+      addMatch({
+        status: isPlayed ? "played" : "upcoming",
+        resultType,
+        dateRu: dateMatch[1],
+        dateEst: dateMatch[1],
+        time: clockMatch ? clockMatch[1] : "TBD",
+        round: 1,
+        home: homeTeam,
+        away: awayTeam,
+        score: isPlayed ? `${scoreMatch[1]} : ${scoreMatch[2]}` : "— : —",
+        arena: arenaMatch ? arenaMatch[1].trim() : "Tallinn"
+      });
+    });
+
     matches.sort((a, b) => {
       if (a.status !== b.status) {
         return a.status === "played" ? -1 : 1;
@@ -140,7 +195,7 @@ exports.handler = async function () {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=300"
+        "Cache-Control": "public, max-age=60"
       },
       body: JSON.stringify({
         updatedAt: new Date().toISOString(),
