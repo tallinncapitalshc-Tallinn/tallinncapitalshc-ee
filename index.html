@@ -951,7 +951,7 @@
         const cleanScore = (item.score || "").replace(/\s+/g, "");
         const looksLikeClockScore = /^\d{1,2}:\d{2}$/.test(cleanScore);
         const isClockTime = /^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(cleanScore);
-        const isUpcomingMarker = item.status === "upcoming" || looksLikeClockScore || isClockTime;
+       const isUpcomingMarker = item.status === "upcoming" || looksLikeClockScore || isClockTime || isFutureDate;
 
         const normalizedItem = {
           ...item,
