@@ -12,6 +12,13 @@ function cleanText(el, $) {
   return $(el).text().replace(/\s+/g, " ").trim();
 }
 
+function normalizeTeamName(name) {
+  return (name || "")
+    .replace(/\s+[A-Z]{2,4}$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 exports.handler = async function () {
   try {
     const response = await fetch(HHL_TEAM_URL, {
@@ -31,13 +38,21 @@ exports.handler = async function () {
     const seenKeys = new Set();
 
     function addMatch(item) {
-      const key = `${item.home}|${item.away}|${item.dateRu}|${item.time}|${item.round}`;
+      const home = normalizeTeamName(item.home);
+      const away = normalizeTeamName(item.away);
+      if (!home || !away) return;
+
+      const key = `${home.toLowerCase()}|${away.toLowerCase()}|${item.dateRu}|${item.time}|${item.round}`;
       if (seenKeys.has(key)) return;
       seenKeys.add(key);
-      matches.push(item);
+
+      matches.push({
+        ...item,
+        home,
+        away
+      });
     }
 
-    // 1. Разбор таблиц (включая таблицы с датами/счетами и таблицу Kuupäevata mängud)
     $("table tr").each((_, row) => {
       const cells = $(row)
         .find("td")
@@ -55,7 +70,7 @@ exports.handler = async function () {
       const clockMatch = fullStr.match(/(\d{2}:\d{2})/);
 
       const allCellsText = cells.join(" · ");
-      const scoreMatch = allCellsText.match(/(?:^|\s)(\d{1,2})\s*[:\-]\s*(\d{1,2})(?:\s|$|·)/);
+      const scoreMatch = allCellsText.match(/(?:^|\s)(\d{1,2})\s*:\s*(\d{1,2})(?:\s|$|·)/);
 
       let homeTeam = "";
       let awayTeam = "";
@@ -64,8 +79,8 @@ exports.handler = async function () {
       if (vsCell) {
         const parts = vsCell.split(/\s+vs\s+/i);
         if (parts.length === 2) {
-          homeTeam = parts[0].replace(/\s+[A-Z]{2,4}$/, "").trim();
-          awayTeam = parts[1].replace(/\s+[A-Z]{2,4}$/, "").trim();
+          homeTeam = normalizeTeamName(parts[0]);
+          awayTeam = normalizeTeamName(parts[1]);
         }
       }
 
@@ -82,8 +97,8 @@ exports.handler = async function () {
             !c.includes("Hall ")
         );
         if (teamCandidates.length >= 2) {
-          homeTeam = teamCandidates[0];
-          awayTeam = teamCandidates[1];
+          homeTeam = normalizeTeamName(teamCandidates[0]);
+          awayTeam = normalizeTeamName(teamCandidates[1]);
         }
       }
 
@@ -94,7 +109,9 @@ exports.handler = async function () {
       const roundNum = voorNum !== null ? (voorNum >= 8 ? 2 : 1) : 1;
 
       const arenaCell = cells.find(c => c.includes("Jäähall") || c.includes("Hall ")) || "Tallinn";
-      const isPlayed = Boolean(scoreMatch);
+
+      const isUpcomingMarker = /Tulemas/i.test(fullStr);
+      const isPlayed = Boolean(scoreMatch) && !isUpcomingMarker;
 
       let resultType = null;
       if (isPlayed) {
@@ -125,32 +142,33 @@ exports.handler = async function () {
         round: roundNum,
         home: homeTeam,
         away: awayTeam,
-        score: isPlayed ? `${scoreMatch[1]} : ${scoreMatch[2]}` : "— : —",
+        score: isPlayed ? `${scoreMatch[1]} : ${scoreMatch[2]}` : (clockMatch ? clockMatch[1] : "— : —"),
         arena: arenaCell.replace(/Vaata$/i, "").trim()
       });
     });
 
-    // 2. Запасной разбор карточек/блоков вне <table> (на случай, если HHL рендерит игры блоками/div)
-    $("div, li, article, tr").each((_, el) => {
-      const text = $(el).text().replace(/\s+/g, " ").trim();
-      if (!text.includes("Capitals") || text.length > 600) return;
+    const opponents = [
+      "Hambutud Kiskjad",
+      "ZaryaD-Baltic",
+      "Kurase Hulged",
+      "G4S Hokiklubi",
+      "Storm TLN",
+      "SNSK 2"
+    ];
+
+    $("tr, div, li, article").each((_, el) => {
+      const text = cleanText(el, $);
+      if (!text.includes("Capitals") || text.length > 500) return;
 
       const dateMatch = text.match(/(\d{2}\.\d{2}\.\d{4})/);
       if (!dateMatch) return;
 
-      const clockMatch = text.match(/(\d{2}:\d{2})/);
-      const scoreMatch = text.match(/(?:^|\s)(\d{1,2})\s*:\s*(\d{1,2})(?:\s|$)/);
-
-      const opponents = [
-        "Hambutud Kiskjad",
-        "ZaryaD-Baltic",
-        "Kurase Hulged",
-        "G4S Hokiklubi",
-        "Storm TLN",
-        "SNSK 2"
-      ];
       const opp = opponents.find(name => text.includes(name));
       if (!opp) return;
+
+      const clockMatch = text.match(/(\d{2}:\d{2})/);
+      const scoreMatch = text.match(/(?:^|\s)(\d{1,2})\s+:\s+(\d{1,2})(?:\s|$)/);
+      const isFinished = /Lõppenud/i.test(text) || Boolean(scoreMatch);
 
       const capitalsIndex = text.indexOf("Capitals");
       const oppIndex = text.indexOf(opp);
@@ -159,10 +177,9 @@ exports.handler = async function () {
       const homeTeam = isCapitalsHome ? "Tallinn Capitals Winz" : opp;
       const awayTeam = isCapitalsHome ? opp : "Tallinn Capitals Winz";
       const arenaMatch = text.match(/([A-Za-zÄÖÜÕäöüõ\s]+Jäähall(?:\s*·\s*Hall\s*[A-Za-z0-9]+)?)/);
-      const isPlayed = Boolean(scoreMatch);
 
       let resultType = null;
-      if (isPlayed) {
+      if (isFinished && scoreMatch) {
         const g1 = parseInt(scoreMatch[1], 10);
         const g2 = parseInt(scoreMatch[2], 10);
         if (g1 === g2) resultType = "draw";
@@ -171,7 +188,7 @@ exports.handler = async function () {
       }
 
       addMatch({
-        status: isPlayed ? "played" : "upcoming",
+        status: isFinished ? "played" : "upcoming",
         resultType,
         dateRu: dateMatch[1],
         dateEst: dateMatch[1],
@@ -179,7 +196,7 @@ exports.handler = async function () {
         round: 1,
         home: homeTeam,
         away: awayTeam,
-        score: isPlayed ? `${scoreMatch[1]} : ${scoreMatch[2]}` : "— : —",
+        score: isFinished && scoreMatch ? `${scoreMatch[1]} : ${scoreMatch[2]}` : (clockMatch ? clockMatch[1] : "— : —"),
         arena: arenaMatch ? arenaMatch[1].trim() : "Tallinn"
       });
     });
