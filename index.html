@@ -443,7 +443,26 @@
   </section>
 
   <!-- ==================== 6. СПОНСОРЫ И ПАРТНЁРЫ ==================== -->
-  <!-- Слот 1: Спонсор SINU POOD -->
+  <section id="sponsors" class="py-14 sm:py-20 bg-capIce-50 border-b border-capIce-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <div data-i18n="sponsorsKicker" class="text-xs font-extrabold uppercase tracking-widest text-capRed-600 mb-2">Поддержка клуба</div>
+          <h2 data-i18n="sponsorsTitle" class="text-2xl sm:text-4xl font-black text-capNavy-900 tracking-tight">Спонсоры и партнёры</h2>
+          <p data-i18n="sponsorsDesc" class="text-sm sm:text-base text-slate-600 mt-2">
+            Компании и партнёры, поддерживающие развитие любительского хоккейного клуба MTÜ HC Tallinn Capitals в сезоне 2026/2027.
+          </p>
+        </div>
+
+        <a
+          href="mailto:Tallinncapitalshc@gmail.com?subject=Partnerlus%20/%20Сотрудничество%20HC%20Tallinn%20Capitals"
+          data-i18n="sponsorsCta"
+          class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-capNavy-900 hover:bg-capNavy-800 text-white text-xs sm:text-sm font-bold shadow-sm transition self-start md:self-auto"
+        >Стать партнёром клуба</a>
+      </div>
+
+      <div id="sponsors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Слот 1: Спонсор SINU POOD (увеличенный логотип без QR-кода) -->
         <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
@@ -455,32 +474,25 @@
               href="https://www.sinuepood.ee"
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-xl bg-white border border-capIce-200 p-3 mb-4 hover:border-capNavy-900 transition"
+              class="block rounded-xl bg-white border border-capIce-200 p-4 mb-4 hover:border-capNavy-900 transition"
             >
               <img
                 src="sponsor-sinupood-logo.png"
                 alt="SINU POOD — toidu- ja joogipood"
-                class="w-full h-24 object-contain"
+                class="w-full h-36 sm:h-40 object-contain"
               />
             </a>
 
-            <div class="flex items-center gap-4 rounded-xl bg-capIce-50 border border-capIce-200 p-3">
-              <img
-                src="sponsor-sinupood-qr.png"
-                alt="QR-код SINU POOD"
-                class="w-20 h-20 rounded-lg bg-white p-1 border border-capIce-200 object-contain shrink-0"
-              />
-              <div class="min-w-0">
-                <h3 class="text-lg font-black text-capNavy-900 leading-snug">SINU POOD</h3>
-                <p class="text-xs text-slate-600 mt-0.5">Toidu- ja joogipood • Iga päev</p>
-                <a
-                  href="https://www.sinuepood.ee"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block text-xs font-bold text-capRed-600 hover:underline mt-1 break-all"
-                >www.sinuepood.ee</a>
-              </div>
-            </div>
+            <h3 class="text-lg font-black text-capNavy-900">SINU POOD</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Toidu- ja joogipood • Iga päev
+            </p>
+            <a
+              href="https://www.sinuepood.ee"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block text-xs font-bold text-capRed-600 hover:underline mt-1.5"
+            >www.sinuepood.ee</a>
           </div>
 
           <div class="mt-5 pt-3 border-t border-capIce-200 flex items-center justify-between text-xs font-bold text-capNavy-900">
@@ -493,6 +505,49 @@
             >Сайт партнёра →</a>
           </div>
         </div>
+
+        <!-- Слот 2 -->
+        <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span data-i18n="sponsorTierPartner" class="px-2.5 py-1 rounded-full bg-capIce-100 text-capNavy-900 text-[11px] font-extrabold uppercase tracking-wider">Партнёр</span>
+              <span class="text-xs font-bold text-slate-400">Tallinn</span>
+            </div>
+            <div class="h-36 sm:h-40 rounded-xl bg-capIce-50 border border-dashed border-capIce-200 flex items-center justify-center px-4 text-center mb-4">
+              <span data-i18n="sponsorPlaceholderLogo" class="text-sm font-extrabold text-capNavy-900/70">Место для логотипа спонсора</span>
+            </div>
+            <h3 data-i18n="sponsorSlot2Title" class="text-lg font-black text-capNavy-900">Партнёр матчей HHL</h3>
+            <p data-i18n="sponsorSlot2Desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+              Поддержка выездов и домашних игр команды в 4-й лиге.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-capIce-200 text-xs font-bold text-capNavy-900">
+            <a href="mailto:Tallinncapitalshc@gmail.com" data-i18n="sponsorInquire" class="hover:text-capRed-600 transition">Подать заявку →</a>
+          </div>
+        </div>
+
+        <!-- Слот 3 -->
+        <div class="rounded-2xl bg-white border border-capIce-200 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span data-i18n="sponsorTierSupport" class="px-2.5 py-1 rounded-full bg-capIce-100 text-capNavy-900 text-[11px] font-extrabold uppercase tracking-wider">Поддержка</span>
+              <span class="text-xs font-bold text-slate-400">HHL 4</span>
+            </div>
+            <div class="h-36 sm:h-40 rounded-xl bg-capIce-50 border border-dashed border-capIce-200 flex items-center justify-center px-4 text-center mb-4">
+              <span data-i18n="sponsorPlaceholderLogo" class="text-sm font-extrabold text-capNavy-900/70">Место для логотипа спонсора</span>
+            </div>
+            <h3 data-i18n="sponsorSlot3Title" class="text-lg font-black text-capNavy-900">Информационный / технический партнёр</h3>
+            <p data-i18n="sponsorSlot3Desc" class="text-xs sm:text-sm text-slate-600 mt-1">
+              Совместные проекты, фото- и видеосопровождение и спецпредложения для игроков.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-capIce-200 text-xs font-bold text-capNavy-900">
+            <a href="mailto:Tallinncapitalshc@gmail.com" data-i18n="sponsorInquire" class="hover:text-capRed-600 transition">Подать заявку →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 7. КОНТАКТЫ ==================== -->
   <section id="contacts" class="py-14 sm:py-20 bg-white">
@@ -686,3 +741,380 @@
         trainDesc: "Meeskonna jäätreening Tondiraba Jäähallis (Varraku 14). Uisutehnika, taktikalised harjutused ja mänguolukorrad.",
         trainGear: "Täielik hokivarustus on kohustuslik",
         formTitle: "Registreeru treeningule",
+        formSubtitle: "Jäta oma kontaktid, kui soovid liituda pühapäevase treeninguga Tondiraba Jäähallis.",
+        labelName: "Ees- ja perekonnanimi",
+        labelPos: "Positsioon",
+        posForward: "Ründaja",
+        posDefense: "Kaitsja",
+        posGoalie: "Väravavaht",
+        labelContact: "Telefon või E-post",
+        labelNote: "Mängukogemus (valikuline)",
+        btnSubmit: "Saada treeningu taotlus",
+        successTitle: "Taotlus on vastu võetud!",
+        successDesc: "Aitäh! Võtame sinuga ühendust enne järgmist pühapäevast treeningut kell 19:00.",
+        sponsorsKicker: "Klubi toetajad",
+        sponsorsTitle: "Sponsorid ja partnerid",
+        sponsorsDesc: "Ettevõtted ja partnerid, kes toetavad MTÜ HC Tallinn Capitals tegevust hooajal 2026/2027.",
+        sponsorsCta: "Saa klubi partneriks",
+        sponsorTierMain: "Klubi partner",
+        sponsorTierPartner: "Partner",
+        sponsorTierSupport: "Toetaja",
+        sponsorPlaceholderLogo: "Koht sponsori logole",
+        sponsorSlot1Title: "Meeskonna partner",
+        sponsorSlot1Desc: "Logo paigutamine veebilehel, mänguvormil ja klubi sotsiaalmeedias.",
+        sponsorSlot2Title: "HHL mängude partner",
+        sponsorSlot2Desc: "Kodumängude ja võõrsilkohtumiste toetamine 4. liigas.",
+        sponsorSlot3Title: "Info- või tehniline partner",
+        sponsorSlot3Desc: "Ühisprojektid, foto- ja videokajastus ning eripakkumised mängijatele.",
+        sponsorInquire: "Võta ühendust →",
+        contactKicker: "Võta ühendust",
+        contactTitle: "Kontakt",
+        contactArenaLabel: "Jäähall",
+        contactMailNote: "Treeningute, sõpruskohtumiste ja koostöö küsimustes",
+        contactInstaNote: "Mängude fotod, mängude teated ja klubi uudised",
+        statusWin: "Võit",
+        statusLoss: "Kaotus",
+        statusDraw: "Viik",
+        statusUpcoming: "Tulemas",
+        roundLabel: "Ring",
+        tbdDate: "Täpsustamisel"
+      }
+    };
+
+    // Полный актуальный календарь всех игр сезона 2026/2027 (резерв + дополнение, если live-функция вернёт неполный список)
+    const BASE_MATCHES = [
+      {
+        status: "played",
+        resultType: "loss",
+        dateRu: "14.12.2026",
+        dateEst: "14.12.2026",
+        time: "21:30",
+        round: 1,
+        home: "Kurase Hulged",
+        away: "Tallinn Capitals Winz",
+        score: "4 : 0",
+        arena: "Haabersti Jäähall · Hall A"
+      },
+      {
+        status: "played",
+        resultType: "win",
+        dateRu: "13.12.2026",
+        dateEst: "13.12.2026",
+        time: "21:00",
+        round: 1,
+        home: "ZaryaD-Baltic",
+        away: "Tallinn Capitals Winz",
+        score: "1 : 3",
+        arena: "Haabersti Jäähall · Hall B"
+      },
+      {
+        status: "played",
+        resultType: "loss",
+        dateRu: "05.11.2026",
+        dateEst: "05.11.2026",
+        time: "20:30",
+        round: 1,
+        home: "Hambutud Kiskjad",
+        away: "Tallinn Capitals Winz",
+        score: "2 : 0",
+        arena: "Haabersti Jäähall · Hall A"
+      },
+      {
+        status: "upcoming",
+        dateRu: "21.12.2026",
+        dateEst: "21.12.2026",
+        time: "22:30",
+        round: 1,
+        home: "Tallinn Capitals Winz",
+        away: "G4S Hokiklubi",
+        score: "— : —",
+        arena: "Haabersti Jäähall"
+      },
+      {
+        status: "upcoming",
+        dateRu: "10.01.2027",
+        dateEst: "10.01.2027",
+        time: "21:00",
+        round: 1,
+        home: "Tallinn Capitals Winz",
+        away: "Storm TLN",
+        score: "— : —",
+        arena: "Tondiraba Jäähall"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 1,
+        home: "Tallinn Capitals Winz",
+        away: "SNSK 2",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "Tallinn Capitals Winz",
+        away: "Hambutud Kiskjad",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "Tallinn Capitals Winz",
+        away: "Kurase Hulged",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "Tallinn Capitals Winz",
+        away: "ZaryaD-Baltic",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "Storm TLN",
+        away: "Tallinn Capitals Winz",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "SNSK 2",
+        away: "Tallinn Capitals Winz",
+        score: "— : —",
+        arena: "Tallinn"
+      },
+      {
+        status: "upcoming",
+        dateRu: "TBD",
+        dateEst: "TBD",
+        time: "TBD",
+        round: 2,
+        home: "G4S Hokiklubi",
+        away: "Tallinn Capitals Winz",
+        score: "— : —",
+        arena: "Tallinn"
+      }
+    ];
+
+    let matchesData = [...BASE_MATCHES];
+    let currentLang = "ru";
+    let currentFilter = "all";
+
+    function matchKey(m) {
+      return `${(m.home || "").trim().toLowerCase()}|${(m.away || "").trim().toLowerCase()}|${m.round || 1}`;
+    }
+
+    function mergeMatches(liveList) {
+      const map = new Map();
+      BASE_MATCHES.forEach(item => {
+        map.set(matchKey(item), { ...item });
+      });
+
+      liveList.forEach(item => {
+        const looksLikeClockScore = item.status === "played" && /^\d{1,2}:\d{2}$/.test((item.score || "").replace(/\s+/g, ""));
+        const cleanItem = looksLikeClockScore
+          ? { ...item, status: "upcoming", resultType: null, score: "— : —" }
+          : { ...item };
+
+        const key = matchKey(cleanItem);
+        const existing = map.get(key);
+        if (!existing) {
+          map.set(key, cleanItem);
+          return;
+        }
+
+        // Если живой парсер дал конкретную дату или реальный счёт — берём их
+        const hasRealDate = cleanItem.dateRu && cleanItem.dateRu !== "TBD";
+        const hasRealTime = cleanItem.time && cleanItem.time !== "TBD";
+        const hasRealScore = cleanItem.status === "played" && cleanItem.score && !cleanItem.score.includes("—");
+
+        map.set(key, {
+          ...existing,
+          status: hasRealScore ? "played" : (hasRealDate ? cleanItem.status : existing.status),
+          resultType: hasRealScore ? cleanItem.resultType : existing.resultType,
+          score: hasRealScore ? cleanItem.score : existing.score,
+          dateRu: hasRealDate ? cleanItem.dateRu : existing.dateRu,
+          dateEst: hasRealDate ? cleanItem.dateEst : existing.dateEst,
+          time: hasRealTime ? cleanItem.time : existing.time,
+          arena: (cleanItem.arena && cleanItem.arena !== "Tallinn") ? cleanItem.arena : existing.arena
+        });
+      });
+
+      const list = Array.from(map.values());
+      const parseDate = (d) => {
+        if (!d || d === "TBD") return Number.MAX_SAFE_INTEGER;
+        const p = d.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        return p ? new Date(`${p[3]}-${p[2]}-${p[1]}T00:00:00Z`).getTime() : Number.MAX_SAFE_INTEGER;
+      };
+
+      list.sort((a, b) => {
+        if (a.status !== b.status) return a.status === "played" ? -1 : 1;
+        if (a.status === "played" && b.status === "played") return parseDate(b.dateRu) - parseDate(a.dateRu);
+        const da = parseDate(a.dateRu);
+        const db = parseDate(b.dateRu);
+        if (da !== db) return da - db;
+        return (a.round || 1) - (b.round || 1);
+      });
+
+      return list;
+    }
+
+    function renderMatches() {
+      const container = document.getElementById("matches-container");
+      const t = translations[currentLang];
+      const filtered = matchesData.filter(m => currentFilter === "all" || m.status === currentFilter);
+
+      container.innerHTML = filtered.map(m => {
+        const isPlayed = m.status === "played";
+        const isCapitalsHome = m.home.includes("Capitals");
+        const isCapitalsAway = m.away.includes("Capitals");
+        let statusText = t.statusLoss;
+        let badgeClass = "bg-capRed-600 text-white";
+        if (m.resultType === "win") {
+          statusText = t.statusWin;
+          badgeClass = "bg-capNavy-900 text-white";
+        } else if (m.resultType === "draw") {
+          statusText = t.statusDraw;
+          badgeClass = "bg-slate-600 text-white";
+        }
+
+        const dateText = m.dateRu === "TBD" ? t.tbdDate : (currentLang === "ru" ? m.dateRu : m.dateEst);
+        const timeText = m.time && m.time !== "TBD" ? m.time : "—";
+        const displayCenter = isPlayed ? m.score : (timeText !== "—" ? timeText : "— : —");
+
+        return `
+          <div class="rounded-2xl bg-white border ${isPlayed ? 'border-capNavy-900/30' : 'border-capIce-200'} p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-[215px]">
+              <div class="px-3 py-2 rounded-xl bg-capIce-50 border border-capIce-200 text-center shrink-0 min-w-[96px]">
+                <div class="text-xs sm:text-sm font-black text-capNavy-900">${dateText}</div>
+                <div class="text-[11px] font-bold text-slate-500">${timeText}</div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-capRed-600">${m.round} ${t.roundLabel} • HHL 4</div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">${m.arena || "Tallinn"}</div>
+              </div>
+            </div>
+
+            <div class="flex-1 grid grid-cols-11 items-center gap-2 text-sm sm:text-base">
+              <div class="col-span-4 text-right truncate ${isCapitalsHome ? 'font-black text-capNavy-900' : 'font-semibold text-slate-700'}">
+                ${m.home}
+              </div>
+              <div class="col-span-3 flex justify-center">
+                <span class="px-3 py-1 rounded-lg font-black text-xs sm:text-sm ${isPlayed ? 'bg-capNavy-900 text-white' : 'bg-capIce-100 text-capNavy-900 border border-capIce-200'}">
+                  ${displayCenter}
+                </span>
+              </div>
+              <div class="col-span-4 text-left truncate ${isCapitalsAway ? 'font-black text-capNavy-900' : 'font-semibold text-slate-700'}">
+                ${m.away}
+              </div>
+            </div>
+
+            <div class="flex md:justify-end">
+              ${isPlayed
+                ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${badgeClass} text-xs font-extrabold"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${statusText}</span>`
+                : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-capIce-50 border border-capIce-200 text-capNavy-900 text-xs font-bold">${t.statusUpcoming}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadLiveHHLSchedule() {
+      try {
+        const res = await fetch(`/.netlify/functions/hhl-schedule?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.matches) && data.matches.length > 0) {
+          matchesData = mergeMatches(data.matches);
+          renderMatches();
+          const syncText = document.getElementById("sync-text");
+          if (syncText) syncText.textContent = "HHL Sync OK";
+        }
+      } catch (err) {
+        console.warn("HHL live sync fallback active:", err);
+      }
+    }
+
+    function filterMatches(filter) {
+      currentFilter = filter;
+      ["all", "upcoming", "played"].forEach(key => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (key === filter) {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-capNavy-900 text-white transition";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-capNavy-900 hover:bg-capIce-50 transition";
+        }
+      });
+      renderMatches();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "ru" ? "ru" : "et";
+
+      const btnRu = document.getElementById("btn-ru");
+      const btnEst = document.getElementById("btn-est");
+      if (lang === "ru") {
+        btnRu.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg bg-capNavy-900 text-white transition";
+        btnEst.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg text-capNavy-900 hover:bg-white/70 transition";
+      } else {
+        btnEst.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg bg-capNavy-900 text-white transition";
+        btnRu.className = "px-2.5 py-1 text-xs font-extrabold rounded-lg text-capNavy-900 hover:bg-white/70 transition";
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      renderMatches();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.add("hidden");
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById("form-success").classList.remove("hidden");
+      e.target.reset();
+    }
+
+    renderMatches();
+    loadLiveHHLSchedule();
+  </script>
+</body>
+</html>
