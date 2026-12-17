@@ -959,15 +959,10 @@
           score: isUpcomingMarker ? "— : —" : (item.score || "— : —")
         };
 
-        const key = matchKey(normalizedItem);
+const key = matchKey(normalizedItem);
         const existing = map.get(key);
         if (!existing) {
-          if (!isUpcomingMarker) {
-            normalizedItem.resultType = computeResultType(normalizedItem.home, normalizedItem.away, normalizedItem.score) || normalizedItem.resultType;
-          } else {
-            normalizedItem.resultType = null;
-          }
-          map.set(key, normalizedItem);
+          // Не добавляем фантомные дубли из общего HTML-блока hhl.ee
           return;
         }
         }
