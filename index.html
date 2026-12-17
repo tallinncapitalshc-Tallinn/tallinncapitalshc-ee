@@ -1076,19 +1076,10 @@
     }
 
     async function loadLiveHHLSchedule() {
-      try {
-        const res = await fetch(`/.netlify/functions/hhl-schedule?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data.matches) && data.matches.length > 0) {
-          matchesData = mergeMatches(data.matches);
-          renderMatches();
-          const syncText = document.getElementById("sync-text");
-          if (syncText) syncText.textContent = "HHL Sync OK";
-        }
-      } catch (err) {
-        console.warn("HHL live sync fallback active:", err);
-      }
+      const syncText = document.getElementById("sync-text");
+      if (syncText) syncText.textContent = "Сезон 2026/2027";
+      matchesData = mergeMatches([]);
+      renderMatches();
     }
 
     function filterMatches(filter) {
